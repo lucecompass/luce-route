@@ -9,7 +9,7 @@
 用 SSH 登录路由器，复制这一行运行：
 
 ```sh
-wget -O /tmp/install.sh https://github.com/lucecompass/luce-route/releases/latest/download/install.sh && sh /tmp/install.sh
+wget -O /tmp/install.sh https://raw.githubusercontent.com/lucecompass/luce-route/main/openwrt/install.sh && sh /tmp/install.sh
 ```
 
 它会自动识别系统和 CPU，下载对应的安装包，核对签名后安装。以后再运行一次就是更新，登录和设置都会保留。支持 OpenWrt 23.05、24.10、25.12 和更新的版本。
@@ -47,9 +47,10 @@ wget -O /tmp/install.sh https://github.com/lucecompass/luce-route/releases/lates
 
 ```sh
 cd /tmp
-wget https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
-wget https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
 apk update
+apk add curl
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
 apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 ```
 
@@ -57,13 +58,16 @@ apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 
 ```sh
 cd /tmp
-wget https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
-wget https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
 opkg update
+opkg install curl
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
 opkg install ./lucevpn-arm64.ipk ./luci-app-lucevpn.ipk
 ```
 
-路由器连不上 GitHub 时，先在电脑上点上面的链接下载，再传到路由器的 `/tmp`，然后从 `update` 那一行开始运行。
+下载要用 `curl`，不能用系统自带的 `wget`：它打不开 GitHub 的下载地址，会一直卡住。
+
+路由器连不上 GitHub 时，先在电脑上点上面的链接下载，再传到路由器的 `/tmp`，然后只运行 `cd`、`update` 和最后一行。
 
 也可以在网页上安装：**系统 → 软件包 → 上传软件包**，先装主程序，再装页面。25.12 上要先把 [lucevpn-apk-signing.pem](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-apk-signing.pem) 放进路由器的 `/etc/apk/keys/`，否则会提示 `UNTRUSTED signature`。
 
@@ -102,7 +106,7 @@ opkg remove luci-app-lucevpn lucevpn
 Log in to the router over SSH and run this line:
 
 ```sh
-wget -O /tmp/install.sh https://github.com/lucecompass/luce-route/releases/latest/download/install.sh && sh /tmp/install.sh en
+wget -O /tmp/install.sh https://raw.githubusercontent.com/lucecompass/luce-route/main/openwrt/install.sh && sh /tmp/install.sh en
 ```
 
 It finds out the system and CPU, downloads the packages for them, checks their signature and installs them. Run it again to update; your sign-in and settings are kept. It works on OpenWrt 23.05, 24.10, 25.12 and later.
@@ -140,9 +144,10 @@ Log in to the router over SSH and run the commands below. The example is for 64-
 
 ```sh
 cd /tmp
-wget https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
-wget https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
 apk update
+apk add curl
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
 apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 ```
 
@@ -150,13 +155,16 @@ apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 
 ```sh
 cd /tmp
-wget https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
-wget https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
 opkg update
+opkg install curl
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
 opkg install ./lucevpn-arm64.ipk ./luci-app-lucevpn.ipk
 ```
 
-If the router cannot reach GitHub, download the files on a computer from the links above, copy them to `/tmp` on the router, and start from the `update` line.
+Use `curl` for this, not the `wget` that comes with the system: it hangs on GitHub's download addresses.
+
+If the router cannot reach GitHub, download the files on a computer from the links above, copy them to `/tmp` on the router, and run only the `cd`, `update` and last lines.
 
 You can also install from the web page: **System → Software → Upload Package**, first the program, then the page. On 25.12, put [lucevpn-apk-signing.pem](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-apk-signing.pem) into `/etc/apk/keys/` on the router first; otherwise it says `UNTRUSTED signature`.
 

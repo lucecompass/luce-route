@@ -22,18 +22,18 @@ wget -O /tmp/install.sh https://raw.githubusercontent.com/lucecompass/luce-route
 
 ### 1. 选对文件
 
-每台路由器装**两个**文件：主程序和 LuCI 页面。
+每台路由器装**两个**文件：主程序和 LuCI 页面，都在 [Releases](https://github.com/lucecompass/luce-route/releases/latest) 里下载。
 
 先看系统版本：在路由器网页 **状态 → 概览** 里看"固件版本"。再看 CPU：在 SSH 里运行 `uname -m`；或看同一页的"架构"，写着 `ARMv8` 的就是下表的 `aarch64`。
 
 | 系统 | CPU（`uname -m`） | 主程序 | 页面 |
 | --- | --- | --- | --- |
-| **OpenWrt 25.12 或更新**（`.apk`） | `aarch64`（64 位 ARM，多数新路由器） | [lucevpn-arm64.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk) | [luci-app-lucevpn.apk](https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk) |
-| | `x86_64` | [lucevpn-x86_64.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86_64.apk) | 同上 |
-| | `i386`～`i686`（32 位 x86） | [lucevpn-x86.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86.apk) | 同上 |
-| **OpenWrt 24.10、23.05**（`.ipk`） | `aarch64` | [lucevpn-arm64.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk) | [luci-app-lucevpn.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk) |
-| | `x86_64` | [lucevpn-x86_64.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86_64.ipk) | 同上 |
-| | `i386`～`i686` | [lucevpn-x86.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86.ipk) | 同上 |
+| **OpenWrt 25.12 或更新**（`.apk`） | `aarch64`（64 位 ARM，多数新路由器） | `lucevpn-0.1.33-arm64.apk` | `luci-app-lucevpn-0.1.33.apk` |
+| | `x86_64` | `lucevpn-0.1.33-x86_64.apk` | 同上 |
+| | `i386`～`i686`（32 位 x86） | `lucevpn-0.1.33-x86.apk` | 同上 |
+| **OpenWrt 24.10、23.05**（`.ipk`） | `aarch64` | `lucevpn-0.1.33-arm64.ipk` | `luci-app-lucevpn-0.1.33.ipk` |
+| | `x86_64` | `lucevpn-0.1.33-x86_64.ipk` | 同上 |
+| | `i386`～`i686` | `lucevpn-0.1.33-x86.ipk` | 同上 |
 
 - 不支持 MIPS 和 32 位 ARM（`armv7l`）的路由器。
 - 建议至少 128 MB 内存、50 MB 可用存储空间。
@@ -49,9 +49,9 @@ wget -O /tmp/install.sh https://raw.githubusercontent.com/lucecompass/luce-route
 cd /tmp
 apk update
 apk add curl
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
-apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/lucevpn-0.1.33-arm64.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/luci-app-lucevpn-0.1.33.apk
+apk add --allow-untrusted ./lucevpn-0.1.33-arm64.apk ./luci-app-lucevpn-0.1.33.apk
 ```
 
 **OpenWrt 24.10、23.05：**
@@ -60,14 +60,14 @@ apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 cd /tmp
 opkg update
 opkg install curl
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
-opkg install ./lucevpn-arm64.ipk ./luci-app-lucevpn.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/lucevpn-0.1.33-arm64.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/luci-app-lucevpn-0.1.33.ipk
+opkg install ./lucevpn-0.1.33-arm64.ipk ./luci-app-lucevpn-0.1.33.ipk
 ```
 
 下载要用 `curl`，不能用系统自带的 `wget`：它打不开 GitHub 的下载地址，会一直卡住。
 
-路由器连不上 GitHub 时，先在电脑上点上面的链接下载，再传到路由器的 `/tmp`，然后只运行 `cd`、`update` 和最后一行。
+路由器连不上 GitHub 时，先在电脑上从 Releases 下载，再传到路由器的 `/tmp`，然后只运行 `cd`、`update` 和最后一行。
 
 也可以在网页上安装：**系统 → 软件包 → 上传软件包**，先装主程序，再装页面。25.12 上要先把 [lucevpn-apk-signing.pem](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-apk-signing.pem) 放进路由器的 `/etc/apk/keys/`，否则会提示 `UNTRUSTED signature`。
 
@@ -119,18 +119,18 @@ Then go on with [Use it](#3-use-it). To install by hand, read on.
 
 ### 1. Pick the files
 
-Every router needs **two** files: the program and the LuCI page.
+Every router needs **two** files, the program and the LuCI page, both from [Releases](https://github.com/lucecompass/luce-route/releases/latest).
 
 The system version is shown as "Firmware Version" under **Status → Overview** on the router's web page. For the CPU, run `uname -m` over SSH; or see "Architecture" on the same page, where `ARMv8` means `aarch64` in the table below.
 
 | System | CPU (`uname -m`) | Program | Page |
 | --- | --- | --- | --- |
-| **OpenWrt 25.12 or later** (`.apk`) | `aarch64` (64-bit ARM, most newer routers) | [lucevpn-arm64.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk) | [luci-app-lucevpn.apk](https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk) |
-| | `x86_64` | [lucevpn-x86_64.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86_64.apk) | the same |
-| | `i386` to `i686` (32-bit x86) | [lucevpn-x86.apk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86.apk) | the same |
-| **OpenWrt 24.10, 23.05** (`.ipk`) | `aarch64` | [lucevpn-arm64.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk) | [luci-app-lucevpn.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk) |
-| | `x86_64` | [lucevpn-x86_64.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86_64.ipk) | the same |
-| | `i386` to `i686` | [lucevpn-x86.ipk](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-x86.ipk) | the same |
+| **OpenWrt 25.12 or later** (`.apk`) | `aarch64` (64-bit ARM, most newer routers) | `lucevpn-0.1.33-arm64.apk` | `luci-app-lucevpn-0.1.33.apk` |
+| | `x86_64` | `lucevpn-0.1.33-x86_64.apk` | the same |
+| | `i386` to `i686` (32-bit x86) | `lucevpn-0.1.33-x86.apk` | the same |
+| **OpenWrt 24.10, 23.05** (`.ipk`) | `aarch64` | `lucevpn-0.1.33-arm64.ipk` | `luci-app-lucevpn-0.1.33.ipk` |
+| | `x86_64` | `lucevpn-0.1.33-x86_64.ipk` | the same |
+| | `i386` to `i686` | `lucevpn-0.1.33-x86.ipk` | the same |
 
 - Routers with a MIPS or 32-bit ARM (`armv7l`) CPU are not supported.
 - 128 MB of memory and 50 MB of free storage are recommended.
@@ -146,9 +146,9 @@ Log in to the router over SSH and run the commands below. The example is for 64-
 cd /tmp
 apk update
 apk add curl
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.apk
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.apk
-apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/lucevpn-0.1.33-arm64.apk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/luci-app-lucevpn-0.1.33.apk
+apk add --allow-untrusted ./lucevpn-0.1.33-arm64.apk ./luci-app-lucevpn-0.1.33.apk
 ```
 
 **OpenWrt 24.10, 23.05:**
@@ -157,14 +157,14 @@ apk add --allow-untrusted ./lucevpn-arm64.apk ./luci-app-lucevpn.apk
 cd /tmp
 opkg update
 opkg install curl
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-arm64.ipk
-curl -LO https://github.com/lucecompass/luce-route/releases/latest/download/luci-app-lucevpn.ipk
-opkg install ./lucevpn-arm64.ipk ./luci-app-lucevpn.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/lucevpn-0.1.33-arm64.ipk
+curl -LO https://github.com/lucecompass/luce-route/releases/download/v0.1.33/luci-app-lucevpn-0.1.33.ipk
+opkg install ./lucevpn-0.1.33-arm64.ipk ./luci-app-lucevpn-0.1.33.ipk
 ```
 
 Use `curl` for this, not the `wget` that comes with the system: it hangs on GitHub's download addresses.
 
-If the router cannot reach GitHub, download the files on a computer from the links above, copy them to `/tmp` on the router, and run only the `cd`, `update` and last lines.
+If the router cannot reach GitHub, download the files from Releases on a computer, copy them to `/tmp` on the router, and run only the `cd`, `update` and last lines.
 
 You can also install from the web page: **System → Software → Upload Package**, first the program, then the page. On 25.12, put [lucevpn-apk-signing.pem](https://github.com/lucecompass/luce-route/releases/latest/download/lucevpn-apk-signing.pem) into `/etc/apk/keys/` on the router first; otherwise it says `UNTRUSTED signature`.
 

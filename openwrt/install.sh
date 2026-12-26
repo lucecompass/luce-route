@@ -125,6 +125,10 @@ main() {
 		return 0
 	fi
 
+	# From that very version, not from whatever is the latest by now: for a minute or
+	# two after a release GitHub still hands out the list of the one before.
+	BASE="$(echo "$BASE" | sed "s#/releases/latest/download\$#/releases/download/v$version#")"
+
 	parts="$family"
 	[ -d /www/luci-static ] && parts="$parts luci"
 	for part in $parts; do

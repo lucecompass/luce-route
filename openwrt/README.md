@@ -14,6 +14,8 @@ wget -O /tmp/install.sh https://github.com/lucecompass/luce-route/releases/lates
 
 它会自动识别系统和 CPU，下载对应的安装包，核对签名后安装。以后再运行一次就是更新，登录和设置都会保留。支持 OpenWrt 23.05、24.10、25.12 和更新的版本。
 
+提示 `Connection error` 或下载失败，是路由器暂时连不上 GitHub：等一会儿再运行一次，或者按下面的手动安装，在电脑上下载后传到路由器。
+
 **升级路由器固件之后**（比如从 23.05 升到 25.12），系统会清掉另外装的软件，再运行一次这条命令就行，不用重新登录。
 
 装好后直接看下面的[使用](#3-使用)。想手动安装的，继续往下看。
@@ -104,6 +106,8 @@ wget -O /tmp/install.sh https://github.com/lucecompass/luce-route/releases/lates
 ```
 
 It finds out the system and CPU, downloads the packages for them, checks their signature and installs them. Run it again to update; your sign-in and settings are kept. It works on OpenWrt 23.05, 24.10, 25.12 and later.
+
+If it says `Connection error` or that a download failed, the router cannot reach GitHub at the moment: run it again a little later, or install by hand as described below, with files downloaded on a computer.
 
 **After upgrading the router's firmware** (from 23.05 to 25.12, say), software installed separately is gone. Run the command again; there is no need to sign in again.
 
